@@ -91,7 +91,17 @@
 * upon submission of the form I would like to see my new task added to my list of tasks
 
 
-## Becoming a Tasker
+## Tasker Reviews
+* If I'm a logged out user:
+    * I should not be able to post any reviews for any taskers
+
+* If I'm a logged in user:
+    * I should be able to create, update or delete a review for taskers that have finished
+        a task for me.
+        * I should be able to change the star rating inside the review for the specific tasker
+
+
+## Bonus: Becoming a Tasker
 
 * If I'm a logged out tasker:
     * I should be able to have access to become a Tasker
@@ -101,16 +111,6 @@
 * If I'm a logged in tasker:
 
     * Once I have become a Tasker I should be available to perform tasks of the type I specified for other people in my area.
-    * I should be able to update my profile and hourly-rate based on a task type
+    * I should be able to updated my profile and hourly-rate based on a task type
     * I should be able to decide to not be a tasker and delete my profile
 
-
-## Bonus: Tasker Reviews
-
-* If I'm a logged out user:
-    * I should not be able to post any reviews for any taskers
-
-* If I'm a logged in user:
-    * I should be able to create, update or delete a review for taskers that have finished
-        a task for me.
-        * I should be able to change the star rating inside the review for the specific tasker
