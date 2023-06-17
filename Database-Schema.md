@@ -1,2 +1,3 @@
-![Untitled (1)](https://github.com/nenitaE/TaskWabbit/assets/109931817/a7c182c7-bad0-45bc-afdc-b36f8f66c0af)
 
+
+![taskwabbit](https://github.com/nenitaE/TaskWabbit/assets/110206723/8c9bca93-d414-4448-ba4e-f0f84b656c36)
