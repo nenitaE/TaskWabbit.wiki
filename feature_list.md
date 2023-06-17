@@ -49,12 +49,12 @@ Methods: GET, POST, PUT, DELETE
 ## 6. Tasker profile
 Methods: GET, POST, PUT, DELETE
 
-* A logged in tasker can create a profile that specifies the task type and hourly-rate for every task type they are willing to perform
+* A logged in tasker can click their tasker profile page from a dropdown.  The page includes a list of all the task types they are willing to do and what their respective hourly rate is for each task type.  (This creates a new row in the taskers_taskType table)
+     * Note: this does not mean they can create a new task or taskType, but rather they can select from a pre-existing list of 
+       taskTypes and set their hourly rate for that taskType.
 
-* A logged in tasker can update their profile by adding and removing task-types and associated hourly-rates
-
-* A logged in tasker can delete a task type and hourly-rate from their profile and delete their profile
-
+* A logged in tasker can remove taskTypes that they are willing to perform (This will remove a row in the taskers_taskType table)
+* A logged in tasker can edit their hourly rate for a specific taskType that they are willing to perform (This will edit a row in the taskers_taskType table)
 
 Possible bonuses:
 Bonus: Fake Payment & Billing
