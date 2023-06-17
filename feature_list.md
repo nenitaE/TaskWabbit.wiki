@@ -13,6 +13,17 @@ TaskWabbit a TaskRabbit clone is a website for users to get assistance with erra
     * the navigation bar should not show become-a-tasker and logout
     * the navigation bar should show sign-up or log-in
 
+## 2. Become a tasker:
+Method: GET, POST, PUT, DELETE
+
+* Taskers can sign up, log in, and log out.
+* When a Tasker logs in they should be directed to their profile page
+     * the navigation bar should not show sign-up, log-in and become-a-tasker
+     * the navigation bar should show logout
+* When a Tasker logs out they should be directed to the homepage.
+    * the navigation bar should not show become-a-tasker and logout
+    * the navigation bar should show sign-up, log-in and become-a-tasker
+
 # -------------------------------
 
 Features:
@@ -32,7 +43,6 @@ Methods: GET (more like a filter of the different taskers)
 
 * Only logged in users are allowed to select the price range and confirm it
 
-
 ## 4. Choose a tasker:
 Methods: GET, POST (find the tasker you want and then pay them in a cart)
 
@@ -45,19 +55,16 @@ Methods: GET, POST, PUT, DELETE
 
 * Only logged in users are allowed to view, create, update or delete a review/rating for taskers they have used
 
-## BONUS. Become a tasker:
-Method: GET, POST, PUT, DELETE
+## 6. Tasker profile
+Methods: GET, POST, PUT, DELETE
 
-* Taskers can sign up, log in, and log out.
-* When a Tasker logs in they should be directed to their profile page
-     * the navigation bar should not show sign-up, log-in and become-a-tasker
-     * the navigation bar should show logout
-* When a Tasker logs out they should be directed to the homepage.
-    * the navigation bar should not show become-a-tasker and logout
-    * the navigation bar should show sign-up, log-in and become-a-tasker
+* A logged in tasker can create a profile that specifies the task type and hourly-rate for every task type they are willing to perform
+
+* A logged in tasker can update their profile by adding and removing task-types and associated hourly-rates
+
+* A logged in tasker can delete a task type and hourly-rate from their profile and delete their profile
 
 
 Possible bonuses:
-Bonus: Become a Tasker
 Bonus: Fake Payment & Billing
 # --------------------------------
