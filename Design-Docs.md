@@ -1,1 +1,0 @@
-This is where our design docs will live.
