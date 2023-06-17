@@ -19,26 +19,33 @@ Features:
 ## 1. Choose a task:
 Methods: GET
 
-Logged in users can search for the task they want done
-Logged out users can search for the task they want done
+* Logged in users can search for the task they want done
+* Logged out users can search for the task they want done
 
 ## 2. Provide task details:
 Methods: GET, POST, DELETE, PUT
 
-Only logged in users are allowed to create, update, delete or view tasks.
+* Only logged in users are allowed to create, update, delete or view tasks.
 
 ## 3. Select Hourly-rate range & confirm:
 Methods: GET (more like a filter of the different taskers)
 
-Only logged in users are allowed to select the price range and confirm it
+* Only logged in users are allowed to select the price range and confirm it
 
 
 ## 4. Choose a tasker:
 Methods: GET, POST (find the tasker you want and then pay them in a cart)
 
-Only logged in users are allowed to choose a tasker for their task
+* Only logged in users are allowed to choose a tasker for their task
 
-## 5. Become a tasker:
+## 5. Reviews for the tasker after Task completion:
+Methods: GET, POST, PUT, DELETE
+
+* Logged out users can only view reviews/rating
+
+* Only logged in users are allowed to view, create, update or delete a review/rating for taskers they have used
+
+## BONUS. Become a tasker:
 Method: GET, POST, PUT, DELETE
 
 * Taskers can sign up, log in, and log out.
@@ -49,10 +56,6 @@ Method: GET, POST, PUT, DELETE
     * the navigation bar should not show become-a-tasker and logout
     * the navigation bar should show sign-up, log-in and become-a-tasker
 
-## BONUS. Reviews for the tasker after Task completion:
-Methods: GET, POST, PUT, DELETE
-
-Only logged in users are allowed to view, create, update or delete a review for taskers they have used
 
 Possible bonuses:
 Bonus: Become a Tasker
