@@ -13,16 +13,7 @@ TaskWabbit a TaskRabbit clone is a website for users to get assistance with erra
     * the navigation bar should not show become-a-tasker and logout
     * the navigation bar should show sign-up or log-in
 
-## 2. Become a tasker:
-Method: GET, POST, PUT, DELETE
-
-* Taskers can sign up, log in, and log out.
-* When a Tasker logs in they should be directed to their profile page
-     * the navigation bar should not show sign-up, log-in and become-a-tasker
-     * the navigation bar should show logout
-* When a Tasker logs out they should be directed to the homepage.
-    * the navigation bar should not show become-a-tasker and logout
-    * the navigation bar should show sign-up, log-in and become-a-tasker
+* A user can become a tasker upon login or after logging in
 
 # -------------------------------
 
