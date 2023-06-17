@@ -2,7 +2,7 @@
 
 ## Users
 
-### Sign Up
+### Sign Up as a User
 
 * As an unregistered and unauthorized user, I want to be able to sign up for the website via a sign-up form.
     * when i'm on the signup page I should be able to
@@ -19,10 +19,26 @@
             * Password: Can't be blank
             * Zip Code: Can't be blank
 
+### Sign Up as a Tasker
 
-## Log in
+* As an unregistered and unauthorized tasker, I want to be able to sign up for the website via a sign-up form.
+    * when i'm on the signup page I should be able to
+        1. add my firstname, lastname, email address, phone number and area zip code on a clearly laid out form
+        2. create a password
+    * on correct information passed in
+        * when I hit the "create account" button it should correctly log me in and allow me to start creating task-types
+    * When I enter invalid data on the sign-up form:
+        * The website should inform me of the failed validations and repopulate the form with my inputs
+            * First Name: Can't be blank
+            * Last Name: Can't be blank
+            * Email Address: Can't be blank, Must be a valid email address
+            * Phone Number: Can't be blank, Phone number is not valid
+            * Password: Can't be blank
+            * Zip Code: Can't be blank
 
-* As a registered and unauthorized user, I want to be able to log in to the website via a log-in form.
+## Log in as a User
+
+* As a registered and unauthorized user/tasker, I want to be able to log in to the website via a log-in form.
     * When I'm on the '/login' page:
         * I would like to be able to enter my email and password on a clearly laid out form.
         * I would like the website to log me in upon successful completion of the
@@ -37,18 +53,25 @@
 
 * As an unregistered, unauthorized and site testing user, I would like an easy way to log-in
     as a demo-user so I can access the functionality without having to sign-up:
-    * I would like an easy to read and notice "Login as Demo-User" button that logs me in
-        as a demo_user upon clicking the button.
-        * This way I can easily log-in and test the site's features and functionality without
-            needing to sign-up and enter credentials.
-    * I would like the button to be on both the '/signup' and '/login' pages so I can easily
-        notice it.
+    * I would like an easy to read and notice "Login as Demo-User" button that logs me in as a demo_user upon clicking the button.
+        * This way I can easily log-in and test the site's features and functionality without needing to sign-up and enter credentials.
+    * I would like the button to be on both the '/signup' and '/login' pages so I can easily notice it.
 
+## Demo Tasker
+
+* As an unregistered, unauthorized and site testing tasker, I would like an easy way to log-in as a demo-tasker so I can access the functionality without having to sign-up:
+    * I would like an easy to read and notice "Login as Demo-User" button that logs me in as a demo_user upon clicking the button.
+        * This way I can easily log-in and test the site's features and functionality without needing to sign-up and enter credentials.
+    * I would like the button to be on both the '/signup' and '/login' pages so I can easily notice it.
 
 ## Log Out
 
-* If I'm a logged in user, I want to be able to log out via an easy to find log-out button on the
-    navigation bar.
+* If I'm a logged in user, I want to be able to log out via an easy to find log-out button on the navigation bar.
+    * While on any page of the site:
+        * I can log out of my account and be redirected to the homepage.
+        * This way I can have peace of mind easily by quickly logging out to keep my information secure.
+
+* If I'm a logged in tasker, I want to be able to log out via an easy to find log-out button on the navigation bar.
     * While on any page of the site:
         * I can log out of my account and be redirected to the homepage.
         * This way I can have peace of mind easily by quickly logging out to keep my information secure.
@@ -101,16 +124,10 @@
         * I should be able to change the star rating inside the review for the specific tasker
 
 
-## Bonus: Becoming a Tasker
+## Managing Tasker profile
 
-* If I'm a logged out tasker:
-    * I should be able to have access to become a Tasker
-        * I should see a button in the navigation bar "become a tasker"
-            * pressing this button should bring me to a form to fill out needed information to become a tasker
-
-* If I'm a logged in tasker:
-
-    * Once I have become a Tasker I should be available to perform tasks of the type I specified for other people in my area.
-    * I should be able to updated my profile and hourly-rate based on a task type
-    * I should be able to decide to not be a tasker and delete my profile
-
+* Once I have become a Tasker I should be available to perform tasks of the type I specified for other people in my area.
+* I should be able to update my profile and hourly-rate based on a task type
+* I should be able to decide to not be a tasker and delete my profile
+* I should be able to create a new task-type and set my hourly-rate for that tasktype
+* I should be able 
