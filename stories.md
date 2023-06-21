@@ -57,7 +57,7 @@
 ## Choose a TaskType
 
 * If I'm a logged out user:
-    * I should be able to access the search filter for my tasktype I want done.
+    * I should be able to access a button list of the 10 tasktypes available for me to choose from.
         * doing this should save the tasktype I want and redirect me to the sign-up login menu
         * If I decide to signup or login it should redirect me to the next part of the form
             and continue to create my task.
