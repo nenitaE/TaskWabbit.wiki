@@ -54,16 +54,16 @@
         * I can log out of my account and be redirected to the homepage.
         * This way I can have peace of mind easily by quickly logging out to keep my information secure.
 
-## Choose a Task
+## Choose a TaskType
 
 * If I'm a logged out user:
-    * I should be able to access the search filter for my task I want done.
+    * I should be able to access the search filter for my tasktype I want done.
         * doing this should save the tasktype I want and redirect me to the sign-up login menu
         * If I decide to signup or login it should redirect me to the next part of the form
             and continue to create my task.
 
 * If I'm a logged in user:
-    * I should be able to access the search filter for my task I want done.
+    * I should be able to access the search filter for my tasktype I want done.
         * doing this should save the tasktype and get the form to fill out my tasks details.
 
 
