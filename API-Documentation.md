@@ -53,7 +53,7 @@ Status Code: 200
 Headers:
   Content-Type: application/json
 
-## Get all Reviews by a Tasker's id
+## Get all Reviews by a Tasker's id (Imran)
 Returns all the reviews that belong to a tasker specified by id.
 
 Require Authentication: false
@@ -68,7 +68,7 @@ Status Code: 200
 Headers:
 Content-Type: application/json
 
-## Edit a Review
+## Edit a Review (Imran)
 Update and return an existing review.
 
 Require Authentication: true
@@ -83,7 +83,7 @@ Headers:
 
 Content-Type: application/json
 
-## Delete a Review
+## Delete a Review (Imran)
 Delete an existing review.
 
 Require Authentication: true
@@ -120,7 +120,7 @@ Status Code: 200
 Headers:
 Content-Type: application/json
 
-## Add a new TaskType
+## Add a new TaskType (Nenita & Scott)
 Tasker can select a new tasktype they would like to perform.  This will create a new row in the TaskerTaskTypes table.
 
 Require Auth: true
@@ -132,7 +132,7 @@ Headers:
 
 Content-Type: application/json
 
-## Edit a TaskType
+## Edit a TaskType (Nenita & Scott)
 Return a list of tasktypes the tasker is willing to perform and update hourlyrate in TaskerTaskTypes table.
 
 Require Authentication: true
@@ -145,7 +145,7 @@ Headers:
 
 Content-Type: application/json
 
-## Delete a TaskType
+## Delete a TaskType (Nenita & Scott)
 Delete tasktype from the TaskerTaskTypes that the tasker is no longer willing to perform (should also remove that hourlyrate from the TaskerTaskTypes table).
 
 Require Authentication: true
