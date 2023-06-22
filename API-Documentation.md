@@ -1,4 +1,4 @@
-# Home (Scott)
+# Home (Scot)
 Allows a logged out user to search for a task they want done.
 Allows a logged in user to search for and begin to create a new task.
 
@@ -13,7 +13,7 @@ Content-Type: application/json
 No Body
 
 
-# Choose a TaskType (Scott)
+# Choose a TaskType (Scot)
 Returns all the tasktypes
 * Request
 
@@ -169,7 +169,7 @@ Status Code: 200
 Headers:
 Content-Type: application/json
 
-## Add a new TaskType (Nenita & Scott)
+## Add a new TaskType (Nenita & Scot)
 Tasker can select and add a new tasktype they would like to perform.  (This will create a new row in the TaskerTaskTypes table.)
 
 Require Auth: true
@@ -184,7 +184,7 @@ Headers:
 
 Content-Type: application/json
 
-## Edit a TaskType (Nenita & Scott)
+## Edit a TaskType (Nenita & Scot)
 Returns a list of tasktypes the current logged in tasker is willing to perform and allows the current tasker to update their hourlyrate for any of the listed taskstypes (updates hourlyrate in TaskerTaskTypes table).
 
 Require Authentication: true
@@ -199,7 +199,7 @@ Headers:
 
 Content-Type: application/json
 
-## Delete a TaskType (Nenita & Scott)
+## Delete a TaskType (Nenita & Scot)
 Delete a tasktype that the tasker is no longer willing to perform (deletes the tasktypeId from the TaskerTaskTypes table and should also remove the associated hourlyrate from the TaskerTaskTypes table).
 
 Require Authentication: true
