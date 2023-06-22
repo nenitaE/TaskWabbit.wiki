@@ -4,9 +4,7 @@ Allows a logged in user to search for and begin to create a new task.
 
 Method: GET
 
-Blueprint("home", __name__, url_prefix="")
-
-URL: @bp.route("/", methods=["GET"])
+URL: /
 
 Successful Response
 
@@ -21,9 +19,7 @@ Returns all the tasktypes
 
 Method: GET
 
-Blueprint("tasktypes", __name__, url_prefix="/tasktypes")
-
-URL: @bp.route("/", methods=["GET"])
+URL: /
 
 Body: none
 
@@ -44,7 +40,7 @@ Require Authentication: true
 Request
 Method: GET
 
-URL: /:tasker_id/taskertasktypes
+URL: /taskertasktypes/:tasker_id
 
 Body: none
 
@@ -134,7 +130,7 @@ Request
 
 Method: GET
 
-URL: /:tasker_id/profile
+URL: /profile/:tasker_id
 
 Body: none
 
