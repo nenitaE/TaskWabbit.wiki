@@ -3,7 +3,9 @@ Allows a logged out user to search for a task they want done.
 Allows a logged in user to search for and begin to create a new task.
 
 Method: GET
+
 Blueprint("home", __name__, url_prefix="")
+
 URL: @bp.route("/", methods=["GET"])
 
 Successful Response
