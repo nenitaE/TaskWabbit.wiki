@@ -20,15 +20,18 @@ Returns all the tasktypes
 * Request
 
 Method: GET
+
 Blueprint("tasktypes", __name__, url_prefix="/tasktypes")
+
 URL: @bp.route("/", methods=["GET"])
+
 Body: none
 
 Successful Response
 
 Status Code: 200
-Headers:
-Content-Type: application/json
+Headers: 
+  Content-Type: application/json
 
 
 ## Task Details (Julie)
@@ -40,18 +43,26 @@ Require Authentication: true
 
 Request
 Method: GET
+
 URL: /:tasker_id/taskertasktypes
+
 Body: none
+
 Successful Response
 
 ## Reviews (Imran)
 Get all Reviews written by the current user.
+
 Require Auth: true
+
 Request:
   Method: Get
   URL: /reviews/:userId
+
 Successful Response
+
 Status Code: 200
+
 Headers:
   Content-Type: application/json
 
@@ -62,11 +73,15 @@ Require Authentication: false
 
 Request
 Method: GET
+
 URL: /reviews/:tasker_id
+
 Body: none
+
 Successful Response
 
 Status Code: 200
+
 Headers:
 Content-Type: application/json
 
@@ -78,7 +93,9 @@ Require Authentication: true
 Require proper authorization: Review must belong to the current user
 
 Request
+
 Method: PUT
+
 URL: /reviews/:reviewId
 
 Headers:
@@ -95,8 +112,11 @@ Require proper authorization: Review must belong to the current user
 Request
 
 Method: DELETE
+
 URL: /reviews/:reviewId
+
 Body: none
+
 Successful Response
 
 Status Code: 200
@@ -113,8 +133,11 @@ Require proper authorization: Profile must belong to the current user/tasker
 Request
 
 Method: GET
+
 URL: /:tasker_id/profile
+
 Body: none
+
 Successful Response
 
 Status Code: 200
@@ -126,8 +149,11 @@ Content-Type: application/json
 Tasker can select a new tasktype they would like to perform.  This will create a new row in the TaskerTaskTypes table.
 
 Require Auth: true
+
 Request
+
 Method: POST
+
 URL: /:tasker_id/:taskType_id
 
 Headers:
@@ -140,7 +166,9 @@ Return a list of tasktypes the tasker is willing to perform and update hourlyrat
 Require Authentication: true
 
 Request
+
 Method: PUT
+
 URL: /tasktypes/:tasker_id
 
 Headers:
@@ -155,8 +183,11 @@ Require Authentication: true
 Request
 
 Method: DELETE
+
 URL: /:tasker_id/:taskType_id
+
 Body: none
+
 Successful Response
 
 Status Code: 200
@@ -172,8 +203,11 @@ Require Authentication: true (both the user and tasker can view)
 Request
 
 Method: GET
+
 URL: /payments/:task_id
+
 Body: none
+
 Successful Response
 
 Status Code: 200
