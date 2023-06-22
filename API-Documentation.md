@@ -100,7 +100,7 @@ Content-Type: application/json
 Body:
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome tasker!",
       "stars": 5,
     }
     ```
@@ -149,7 +149,9 @@ Content-Type: application/json
 A logged in tasker can manage their tasktypes in their tasker profile
 
 ## Get all tasktypes for the current tasker
+
 Require Auth: true
+
 Require proper authorization: Profile must belong to the current user/tasker
 
 Request
