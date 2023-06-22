@@ -145,7 +145,7 @@ Headers:
 
 Content-Type: application/json
 
-# Tasker profile (Nenita & Scott)
+# Tasker profile (Nenita & Scot)
 A logged in tasker can manage their tasktypes in their tasker profile
 
 ## Get all tasktypes for the current tasker
