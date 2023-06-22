@@ -1,4 +1,4 @@
-## Home
+## Home (Scott)
 Allows a logged out user to search for a task they want done.
 Allows a logged in user to search for and begin to create a new task.
 
@@ -13,7 +13,7 @@ Content-Type: application/json
 No Body
 
 
-## Choose a TaskType
+## Choose a TaskType (Scott)
 Returns all the tasktypes
 * Request
 
@@ -29,7 +29,7 @@ Headers:
 Content-Type: application/json
 
 
-## Task Details 
+## Task Details (Julie)
 Method: Get
 
 Returns all the task details (including the taskers profile details tiles).
@@ -42,7 +42,7 @@ URL: /:tasker_id/taskertasktypes
 Body: none
 Successful Response
 
-## Reviews
+## Reviews (Imran)
 Get all Reviews written by the current user.
 Require Auth: true
 Request:
@@ -103,7 +103,7 @@ Headers:
 
 Content-Type: application/json
 
-## Tasker profile
+## Tasker profile (Nenita & Scott)
 Manage Tasker profile
 Require Auth: true
 Require proper authorization: Profile must belong to the current user/tasker
