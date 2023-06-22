@@ -1,4 +1,4 @@
-## Home (Scott)
+# Home (Scott)
 Allows a logged out user to search for a task they want done.
 Allows a logged in user to search for and begin to create a new task.
 
@@ -13,7 +13,7 @@ Content-Type: application/json
 No Body
 
 
-## Choose a TaskType (Scott)
+# Choose a TaskType (Scott)
 Returns all the tasktypes
 * Request
 
@@ -30,7 +30,7 @@ Headers:
   Content-Type: application/json
 
 
-## Task Details (Julie)
+# Task Details (Julie)
 Method: Get
 
 Returns all the task details (including the taskers profile details tiles).
@@ -46,14 +46,15 @@ Body: none
 
 Successful Response
 
-## Reviews (Imran)
+# Reviews (Imran)
+## Get All Reviews of the Current User
 Get all Reviews written by the current user.
 
 Require Auth: true
 
 Request:
   Method: Get
-  URL: /reviews/:userId
+  URL: /reviews/current
 
 Successful Response
 
@@ -70,7 +71,7 @@ Require Authentication: false
 Request
 Method: GET
 
-URL: /reviews/:tasker_id
+URL: /taskers/:tasker_id/reviews
 
 Body: none
 
@@ -80,6 +81,29 @@ Status Code: 200
 
 Headers:
 Content-Type: application/json
+
+## Create a Review for a Tasker based on the Tasker's id
+Create and return a new review for a Tasker specified by id.
+
+Require Authentication: true
+
+Request
+
+Method: POST
+
+URL: /taskers/:tasker_id/reviews
+
+Headers:
+
+Content-Type: application/json
+
+Body:
+    ```json
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5,
+    }
+    ```
 
 ## Edit a Review (Imran)
 Update and return an existing review.
@@ -121,8 +145,10 @@ Headers:
 
 Content-Type: application/json
 
-## Tasker profile (Nenita & Scott)
-Manage Tasker profile
+# Tasker profile (Nenita & Scott)
+A logged in tasker can manage their tasktypes in their tasker profile
+
+## Get all tasktypes for the current tasker
 Require Auth: true
 Require proper authorization: Profile must belong to the current user/tasker
 
@@ -130,7 +156,7 @@ Request
 
 Method: GET
 
-URL: /profile/:tasker_id
+URL: /taskertasktypes/current
 
 Body: none
 
@@ -142,7 +168,7 @@ Headers:
 Content-Type: application/json
 
 ## Add a new TaskType (Nenita & Scott)
-Tasker can select a new tasktype they would like to perform.  This will create a new row in the TaskerTaskTypes table.
+Tasker can select and add a new tasktype they would like to perform.  (This will create a new row in the TaskerTaskTypes table.)
 
 Require Auth: true
 
@@ -150,14 +176,14 @@ Request
 
 Method: POST
 
-URL: /:tasker_id/:taskType_id
+URL: /taskertasktypes
 
 Headers:
 
 Content-Type: application/json
 
 ## Edit a TaskType (Nenita & Scott)
-Return a list of tasktypes the tasker is willing to perform and update hourlyrate in TaskerTaskTypes table.
+Returns a list of tasktypes the current logged in tasker is willing to perform and allows the current tasker to update their hourlyrate for any of the listed taskstypes (updates hourlyrate in TaskerTaskTypes table).
 
 Require Authentication: true
 
@@ -165,14 +191,14 @@ Request
 
 Method: PUT
 
-URL: /tasktypes/:tasker_id
+URL: /taskertasktypes/:tasker_id
 
 Headers:
 
 Content-Type: application/json
 
 ## Delete a TaskType (Nenita & Scott)
-Delete tasktype from the TaskerTaskTypes that the tasker is no longer willing to perform (should also remove that hourlyrate from the TaskerTaskTypes table).
+Delete a tasktype that the tasker is no longer willing to perform (deletes the tasktypeId from the TaskerTaskTypes table and should also remove the associated hourlyrate from the TaskerTaskTypes table).
 
 Require Authentication: true
 
@@ -180,7 +206,7 @@ Request
 
 Method: DELETE
 
-URL: /:tasker_id/:taskType_id
+URL: /taskertasktypes/:taskType_id
 
 Body: none
 
