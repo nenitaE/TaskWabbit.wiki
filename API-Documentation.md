@@ -1,50 +1,328 @@
-# Home (Scot)
-Allows a logged out user to search for a task they want done.
-Allows a logged in user to search for and begin to create a new task.
-
-Method: GET
-
-URL: /
-
-Successful Response
-
-Status Code: 200
-Content-Type: application/json
-No Body
-
-
-# Choose a TaskType (Scot)
-Returns all the tasktypes
+## Task Types (Scot)
+​
+### Get all TaskTypes
+​
+Returns all the taskTypes.
+​
+* Require Authentication: false
 * Request
+    * Method: GET
+    * URL: /api/taskTypes
+    * Body: none
+​
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+​
+        ```json
+        {
+            "TaskTypes":[
+                {
+                    "id": 1,
+                    "type": "General Mounting",
+                    "createdAt": "",
+                    "updatedAt": "",
+                }
+            ]
+        }
+        ```
 
-Method: GET
-
-URL: /
-
-Body: none
-
-Successful Response
-
-Status Code: 200
-Headers: 
-  Content-Type: application/json
 
 
 # Task Details (Julie)
-Method: Get
+# Get all Tasker Details
+# - Returns all users/taskers (boolean is true)           //Discuss with team if we want to remove time! 
 
-Returns all the task details (including the taskers profile details tiles).
+# - Require Authentication: false
 
-Require Authentication: true
+# - Request
+#     - Method: GET
+#     - URL: /api/taskers
+#     - Body: none
+# - Successful Response
+#     - Status Code: 200
+#     - Headers:
+#         - Content-Type: application/json
+#     - Body:
+{
+  "Taskers": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "username": "johndoe",
+      "phone": 123456789,
+      "location": "San Francisco",
+      "email": "johndoe@example.com",
+      "isTasker": true,
+      "createdAt": "2023-06-21 20:39:36",
+      "updatedAt": "2023-06-21 20:39:36",
+      "tasks": [
+        {
+          "id": 1,
+          "taskTypeId": 1,
+          "title": "New Task",
+          "description": "Description of the new task",
+          "totalPrice": 123,
+          "location": "San Francisco",
+          "task_date": "2023-06-21 20:39:36",
+          "user_id": 1,
+          "tasker_id": 2,
+          "createdAt": "2023-06-21 20:39:36",
+          "updatedAt": "2023-06-21 20:39:36"
+        },
+        # //... more tasks
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "description": "Great job",
+          "rating": 4.5,
+          "user_id": 2,
+          "tasker_id": 1,
+          "createdAt": "2023-06-21 20:39:36",
+          "updatedAt": "2023-06-21 20:39:36"
+        },
+        # //... more reviews
+      ],
+      "taskerTaskTypes": [
+        {
+          "id": 1,
+          "hourlyRate": 25,
+          "tasker_id": 1,
+          "taskType_id": 1,
+          "createdAt": "2023-06-21 20:39:36",
+          "updatedAt": "2023-06-21 20:39:36",
+          "taskType": {
+            "id": 1,
+            "type": "Plumbing",
+            "createdAt": "2023-06-21 20:39:36",
+            "updatedAt": "2023-06-21 20:39:36"
+          }
+        },
+        # //... more taskerTaskTypes
+      ]
+    },
+    # //... more taskers
+  ]
+}
+    
 
-Request
-Method: GET
+POST "/api/tasks" # create a new task. 
 
-URL: /taskertasktypes/:tasker_id
+# Create and returns a new task
 
-Body: none
+# - Require Authentication: true
 
-Successful Response
+# - Request
+#     - Method: GET
+#     - URL: /api/tasks
+#     - Body: 
+{ 
+    "taskTypeId": 1, 
+    "title": "New Task",
+    "description": "Description of the new task", 
+    "totalPrice": 123, 
+    "location": "San Francisco", 
+    "task_date": "2023-06-21 20:39:36", 
+    "user_id": 1,
+    "tasker_id": 2 
+}
+# - Successful Response
+#     - Status Code: 200
+#     - Headers:
+#         - Content-Type: application/json
+#     - Body:
+
+{
+  "id": 1,
+  "taskTypeId": 1,
+  "title": "New Task",
+  "description": "Description of the new task",
+  "totalPrice": 123,
+  "location": "San Francisco",
+  "task_date": "2023-06-21 20:39:36",
+  "user_id": 1,
+  "tasker_id": 2,
+  "createdAt": "2023-06-21 20:39:36",
+  "updatedAt": "2023-06-21 20:39:36"
+}
+
+# - Error Response: Body validation error
+#     - Status Code: 400
+#     - Headers:
+#          - Content-Type: application/json
+#          - Body:
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "taskTypeId": "Task type is required",
+    "title": "Task title is required",
+    "description": "Task description is required",
+    "totalPrice": "Task total price is required",
+    "location": "Task location is required",
+    "task_date": "Task date is required",
+  }
+}
+
+# validations:
+# Scheduling Conflicts: 
+# When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
+# Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
+
+# Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
+# If yes, then do not allow more tasks to be assigned.
+
+# Bookings/Tasks in the Past
+# - also want to check that the proposed task date is in the future, not the past. 
+# - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
+
+GET "/api/tasks/current # get all tasks of current user
+Tip: JOIN Tasks, TaskType, Users
+# # Will need joins. We want to return detailed task information, such as task date stored in the Tasks table as task_date, location(from Task table) and Tasker(from users table)
+# - Returns all tasks of the current user.
+
+# - Require Authentication:true
+# - Request
+#     - Method: GET
+#     - URL: /api/tasks/current
+#     - Body: none
+# - Successful Response
+#     - Status Code: 200
+#     - Headers:
+#         - Content-Type: application/json
+#     - Body:
+{
+  "Tasks": [
+    {
+      "id": 1,
+      "taskTypeId": 2,
+      "title": "Task title",
+      "description": "Task description",
+      "totalPrice": 100.00,
+      "location": "123 Task Street",
+      "task_date": "2023-06-22 10:30:00",
+      "user_id": 1,
+      "tasker_id": 2,
+      "TaskType": {
+        "id": 2,
+        "type": "Cleaning"
+      },
+      "Tasker": {
+        "id": 2,
+        "firstName": "John",
+        "lastName": "Doe",
+        "username": "johndoe",
+        "email": "johndoe@email.com",
+        "isTasker": true
+      }
+    }
+  ]
+}
+
+# POSSIBLE ROUTE THAT WE MAY/MAYNOT NEED
+# GET "/api/tasks/:taskId":
+
+
+PUT "/api/tasks/:taskId":
+# Tip: Query only Task Table
+# Update and return an existing task
+
+# - Require Authentication:true
+# - Request
+#     - Method: PUT
+#     - URL: /api/tasks/:taskId
+#     - Body: 
+{ 
+    "taskTypeId": 2, 
+    "title": "Updated Task",
+    "description": "Updated description of the task", 
+    "totalPrice": 150, 
+    "location": "California", 
+    "task_date": "2023-06-22", 
+    "tasker_id": 3 
+}
+
+# - Successful Response
+#     - Status Code: 200
+#     - Headers:
+#         - Content-Type: application/json
+#     - Body:
+{
+  "id": 1,
+  "taskTypeId": 2,
+  "title": "Updated Task",
+  "description": "Updated description of the task",
+  "totalPrice": 150,
+  "location": "San Jose",
+  "task_date": "2023-06-22",
+  "user_id": 1,
+  "tasker_id": 3,
+  "createdAt": "2023-06-21 20:39:36",
+  "updatedAt": "2023-06-22 20:39:36"
+}
+
+# - Error Response: Body validation error
+#     - Status Code: 400
+#     - Headers:
+#          - Content-Type: application/json
+#          - Body:
+
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "taskTypeId": "Task type is required",
+    "title": "Task title is required",
+    "description": "Task description is required",
+    "totalPrice": "Task total price is required",
+    "location": "Task location is required",
+    "task_date": "Task date is required",
+    "tasker_id": "Tasker ID is required"
+  }
+}
+
+# validations:
+# Scheduling Conflicts: 
+# When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
+# Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
+
+# Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
+# If yes, then do not allow more tasks to be assigned.
+
+# Bookings/Tasks in the Past
+# - also want to check that the proposed task date is in the future, not the past. 
+# - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
+
+
+# Bonus Taking into ACCOUNT TIME! 
+
+
+
+DELETE "/api/tasks/:taskId" # delete a specific task
+# DELETE TASk
+# Deletes a specific task.
+
+# Require Authentication: true
+
+# - Request
+    # Method: DELETE
+    # URL: /api/tasks/:taskId
+    # Body: none
+
+# - Successful Response
+
+    # Status Code: 200
+    # Headers:
+        # Content-Type: application/json
+    # Body:
+        {
+            "message": "Task successfully deleted."
+        }
+
 
 # Reviews (Imran)
 ## Get All Reviews of the Current User
@@ -178,7 +456,7 @@ Request
 
 Method: POST
 
-URL: /taskertasktypes
+URL: /api/taskerTaskTypes
 
 Headers:
 
@@ -193,7 +471,7 @@ Request
 
 Method: PUT
 
-URL: /taskertasktypes/:tasker_id
+URL: /api/taskerTaskTypes/:tasker_id
 
 Headers:
 
@@ -208,7 +486,7 @@ Request
 
 Method: DELETE
 
-URL: /taskertasktypes/:taskType_id
+URL: /api/taskerTaskTypes/:taskType_id
 
 Body: none
 
@@ -228,7 +506,7 @@ Request
 
 Method: GET
 
-URL: /payments/:task_id
+URL: /api/payments/:task_id
 
 Body: none
 
