@@ -1,4 +1,4 @@
-## Task Types (Scot)
+# Task Types (Scot)
 ​
 ### Get all TaskTypes
 ​
@@ -32,20 +32,20 @@ Returns all the taskTypes.
 
 
 # Task Details (Julie)
-# Get all Tasker Details
-# - Returns all users/taskers (boolean is true)           //Discuss with team if we want to remove time! 
+## Get all Tasker Details
+ - Returns all users/taskers (boolean is true)           //Discuss with team if we want to remove time! 
 
-# - Require Authentication: false
+ - Require Authentication: false
 
-# - Request
-#     - Method: GET
-#     - URL: /api/taskers
-#     - Body: none
-# - Successful Response
-#     - Status Code: 200
-#     - Headers:
-#         - Content-Type: application/json
-#     - Body:
+ - Request
+     - Method: GET
+     - URL: /api/taskers
+     - Body: none
+ - Successful Response
+     - Status Code: 200
+     - Headers:
+         - Content-Type: application/json
+     - Body:
 {
   "Taskers": [
     {
@@ -73,7 +73,7 @@ Returns all the taskTypes.
           "createdAt": "2023-06-21 20:39:36",
           "updatedAt": "2023-06-21 20:39:36"
         },
-        # //... more tasks
+         //... more tasks
       ],
       "reviews": [
         {
@@ -85,7 +85,7 @@ Returns all the taskTypes.
           "createdAt": "2023-06-21 20:39:36",
           "updatedAt": "2023-06-21 20:39:36"
         },
-        # //... more reviews
+         //... more reviews
       ],
       "taskerTaskTypes": [
         {
@@ -102,24 +102,24 @@ Returns all the taskTypes.
             "updatedAt": "2023-06-21 20:39:36"
           }
         },
-        # //... more taskerTaskTypes
+         //... more taskerTaskTypes
       ]
     },
-    # //... more taskers
+     //... more taskers
   ]
 }
     
 
-POST "/api/tasks" # create a new task. 
+## POST "/api/tasks" # create a new task. 
 
-# Create and returns a new task
+ Create and returns a new task
 
-# - Require Authentication: true
+ - Require Authentication: true
 
-# - Request
-#     - Method: GET
-#     - URL: /api/tasks
-#     - Body: 
+ - Request
+     - Method: GET
+     - URL: /api/tasks
+     - Body: 
 { 
     "taskTypeId": 1, 
     "title": "New Task",
@@ -130,11 +130,11 @@ POST "/api/tasks" # create a new task.
     "user_id": 1,
     "tasker_id": 2 
 }
-# - Successful Response
-#     - Status Code: 200
-#     - Headers:
-#         - Content-Type: application/json
-#     - Body:
+ - Successful Response
+     - Status Code: 200
+     - Headers:
+         - Content-Type: application/json
+     - Body:
 
 {
   "id": 1,
@@ -150,11 +150,11 @@ POST "/api/tasks" # create a new task.
   "updatedAt": "2023-06-21 20:39:36"
 }
 
-# - Error Response: Body validation error
-#     - Status Code: 400
-#     - Headers:
-#          - Content-Type: application/json
-#          - Body:
+ - Error Response: Body validation error
+     - Status Code: 400
+     - Headers:
+          - Content-Type: application/json
+          - Body:
 {
   "message": "Validation Error",
   "statusCode": 400,
@@ -168,33 +168,33 @@ POST "/api/tasks" # create a new task.
   }
 }
 
-# validations:
-# Scheduling Conflicts: 
-# When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
-# Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
+ validations:
+ Scheduling Conflicts: 
+ When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
+ Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
 
-# Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
-# If yes, then do not allow more tasks to be assigned.
+ Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
+ If yes, then do not allow more tasks to be assigned.
 
-# Bookings/Tasks in the Past
-# - also want to check that the proposed task date is in the future, not the past. 
-# - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
+ Bookings/Tasks in the Past
+ - also want to check that the proposed task date is in the future, not the past. 
+ - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
 
-GET "/api/tasks/current # get all tasks of current user
+GET "/api/tasks/current  get all tasks of current user
 Tip: JOIN Tasks, TaskType, Users
-# # Will need joins. We want to return detailed task information, such as task date stored in the Tasks table as task_date, location(from Task table) and Tasker(from users table)
-# - Returns all tasks of the current user.
+ Will need joins. We want to return detailed task information, such as task date stored in the Tasks table as task_date, location(from Task table) and Tasker(from users table)
+ - Returns all tasks of the current user.
 
-# - Require Authentication:true
-# - Request
-#     - Method: GET
-#     - URL: /api/tasks/current
-#     - Body: none
-# - Successful Response
-#     - Status Code: 200
-#     - Headers:
-#         - Content-Type: application/json
-#     - Body:
+ - Require Authentication:true
+ - Request
+     - Method: GET
+     - URL: /api/tasks/current
+     - Body: none
+ - Successful Response
+     - Status Code: 200
+     - Headers:
+         - Content-Type: application/json
+     - Body:
 {
   "Tasks": [
     {
@@ -223,19 +223,19 @@ Tip: JOIN Tasks, TaskType, Users
   ]
 }
 
-# POSSIBLE ROUTE THAT WE MAY/MAYNOT NEED
-# GET "/api/tasks/:taskId":
+## POSSIBLE ROUTE THAT WE MAY/MAYNOT NEED
+ GET "/api/tasks/:taskId":
 
 
-PUT "/api/tasks/:taskId":
-# Tip: Query only Task Table
-# Update and return an existing task
+## PUT "/api/tasks/:taskId":
+ Tip: Query only Task Table
+ Update and return an existing task
 
-# - Require Authentication:true
-# - Request
-#     - Method: PUT
-#     - URL: /api/tasks/:taskId
-#     - Body: 
+ - Require Authentication:true
+ - Request
+     - Method: PUT
+     - URL: /api/tasks/:taskId
+     - Body: 
 { 
     "taskTypeId": 2, 
     "title": "Updated Task",
@@ -246,11 +246,11 @@ PUT "/api/tasks/:taskId":
     "tasker_id": 3 
 }
 
-# - Successful Response
-#     - Status Code: 200
-#     - Headers:
-#         - Content-Type: application/json
-#     - Body:
+ - Successful Response
+     - Status Code: 200
+     - Headers:
+         - Content-Type: application/json
+     - Body:
 {
   "id": 1,
   "taskTypeId": 2,
@@ -265,11 +265,11 @@ PUT "/api/tasks/:taskId":
   "updatedAt": "2023-06-22 20:39:36"
 }
 
-# - Error Response: Body validation error
-#     - Status Code: 400
-#     - Headers:
-#          - Content-Type: application/json
-#          - Body:
+ - Error Response: Body validation error
+     - Status Code: 400
+     - Headers:
+          - Content-Type: application/json
+          - Body:
 
 {
   "message": "Validation Error",
@@ -285,40 +285,40 @@ PUT "/api/tasks/:taskId":
   }
 }
 
-# validations:
-# Scheduling Conflicts: 
-# When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
-# Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
+ validations:
+ Scheduling Conflicts: 
+ When a new task is being created or an existing one is being updated, check if the tasker already has a task assigned at that specific date. 
+ Query the tasks assigned to the tasker on the specified date. If any task exists, it's a scheduling conflict.
 
-# Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
-# If yes, then do not allow more tasks to be assigned.
+ Maximum Task Limit: Whenever a new task is being created, check if the tasker already has 8 tasks assigned for any date. 
+ If yes, then do not allow more tasks to be assigned.
 
-# Bookings/Tasks in the Past
-# - also want to check that the proposed task date is in the future, not the past. 
-# - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
-
-
-# Bonus Taking into ACCOUNT TIME! 
+ Bookings/Tasks in the Past
+ - also want to check that the proposed task date is in the future, not the past. 
+ - limit the workload of a tasker, a tasker can have up to 8 tasks per day 
 
 
+## Bonus Taking into ACCOUNT TIME! 
 
-DELETE "/api/tasks/:taskId" # delete a specific task
-# DELETE TASk
-# Deletes a specific task.
 
-# Require Authentication: true
 
-# - Request
-    # Method: DELETE
-    # URL: /api/tasks/:taskId
-    # Body: none
+## DELETE "/api/tasks/:taskId" # delete a specific task
+ DELETE TASk
+ Deletes a specific task.
 
-# - Successful Response
+ Require Authentication: true
 
-    # Status Code: 200
-    # Headers:
-        # Content-Type: application/json
-    # Body:
+ - Request
+    Method: DELETE
+    URL: /api/tasks/:taskId
+    Body: none
+
+ - Successful Response
+
+    Status Code: 200
+    Headers:
+        Content-Type: application/json
+    Body:
         {
             "message": "Task successfully deleted."
         }
@@ -332,7 +332,7 @@ Require Auth: true
 
 Request:
   Method: Get
-  URL: /reviews/current
+  URL: /api/reviews/current
 
 Successful Response
 
@@ -349,7 +349,7 @@ Require Authentication: false
 Request
 Method: GET
 
-URL: /taskers/:tasker_id/reviews
+URL: /api/taskers/:tasker_id/reviews
 
 Body: none
 
@@ -369,7 +369,7 @@ Request
 
 Method: POST
 
-URL: /taskers/:tasker_id/reviews
+URL: /api/taskers/:tasker_id/reviews
 
 Headers:
 
@@ -394,7 +394,7 @@ Request
 
 Method: PUT
 
-URL: /reviews/:reviewId
+URL: /api/reviews/:reviewId
 
 Headers:
 
@@ -411,7 +411,7 @@ Request
 
 Method: DELETE
 
-URL: /reviews/:reviewId
+URL: /api/reviews/:reviewId
 
 Body: none
 
@@ -426,7 +426,7 @@ Content-Type: application/json
 # Tasker profile (Nenita & Scot)
 A logged in tasker can manage their tasktypes in their tasker profile
 
-## Get all tasktypes for the current tasker
+## Get all tasktypes for the current tasker (Nenita)
 
 Require Auth: true
 
@@ -436,7 +436,7 @@ Request
 
 Method: GET
 
-URL: /taskertasktypes/current
+URL: /api/taskerTaskTypes/current
 
 Body: none
 
@@ -447,7 +447,7 @@ Status Code: 200
 Headers:
 Content-Type: application/json
 
-## Add a new TaskType (Nenita & Scot)
+## Add a new TaskType (Nenita)
 Tasker can select and add a new tasktype they would like to perform.  (This will create a new row in the TaskerTaskTypes table.)
 
 Require Auth: true
@@ -462,7 +462,7 @@ Headers:
 
 Content-Type: application/json
 
-## Edit a TaskType (Nenita & Scot)
+## Edit a TaskType (Scot)
 Returns a list of tasktypes the current logged in tasker is willing to perform and allows the current tasker to update their hourlyrate for any of the listed taskstypes (updates hourlyrate in TaskerTaskTypes table).
 
 Require Authentication: true
@@ -477,7 +477,7 @@ Headers:
 
 Content-Type: application/json
 
-## Delete a TaskType (Nenita & Scot)
+## Delete a TaskType (Scot)
 Delete a tasktype that the tasker is no longer willing to perform (deletes the tasktypeId from the TaskerTaskTypes table and should also remove the associated hourlyrate from the TaskerTaskTypes table).
 
 Require Authentication: true
