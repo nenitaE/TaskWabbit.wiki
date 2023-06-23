@@ -45,69 +45,74 @@ Returns all the taskTypes.
      - Status Code: 200
      - Headers:
          - Content-Type: application/json
-     - Body:
-{
-  "Taskers": [
-    {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Doe",
-      "username": "johndoe",
-      "phone": 123456789,
-      "location": "San Francisco",
-      "email": "johndoe@example.com",
-      "isTasker": true,
-      "createdAt": "2023-06-21 20:39:36",
-      "updatedAt": "2023-06-21 20:39:36",
-      "tasks": [
-        {
-          "id": 1,
-          "taskTypeId": 1,
-          "title": "New Task",
-          "description": "Description of the new task",
-          "totalPrice": 123,
-          "location": "San Francisco",
-          "task_date": "2023-06-21 20:39:36",
-          "user_id": 1,
-          "tasker_id": 2,
-          "createdAt": "2023-06-21 20:39:36",
-          "updatedAt": "2023-06-21 20:39:36"
-        },
-         //... more tasks
-      ],
-      "reviews": [
-        {
-          "id": 1,
-          "description": "Great job",
-          "rating": 4.5,
-          "user_id": 2,
-          "tasker_id": 1,
-          "createdAt": "2023-06-21 20:39:36",
-          "updatedAt": "2023-06-21 20:39:36"
-        },
-         //... more reviews
-      ],
-      "taskerTaskTypes": [
-        {
-          "id": 1,
-          "hourlyRate": 25,
-          "tasker_id": 1,
-          "taskType_id": 1,
-          "createdAt": "2023-06-21 20:39:36",
-          "updatedAt": "2023-06-21 20:39:36",
-          "taskType": {
+     - * Body:
+​
+        ```json
+     {
+      "Taskers": [
+         {
             "id": 1,
-            "type": "Plumbing",
+            "firstName": "John",
+            "lastName": "Doe",
+            "username": "johndoe",
+            "phone": 123456789,
+            "location": "San Francisco",
+            "email": "johndoe@example.com",
+            "isTasker": true,
             "createdAt": "2023-06-21 20:39:36",
-            "updatedAt": "2023-06-21 20:39:36"
-          }
-        },
-         //... more taskerTaskTypes
+            "updatedAt": "2023-06-21 20:39:36",
+            "tasks": [
+            {
+               "id": 1,
+               "taskTypeId": 1,
+               "title": "New Task",
+               "description": "Description of the new task",
+               "totalPrice": 123,
+               "location": "San Francisco",
+               "task_date": "2023-06-21 20:39:36",
+               "user_id": 1,
+               "tasker_id": 2,
+               "createdAt": "2023-06-21 20:39:36",
+               "updatedAt": "2023-06-21 20:39:36"
+            },
+               //... more tasks
+            ],
+            "reviews": [
+            {
+               "id": 1,
+               "description": "Great job",
+               "rating": 4.5,
+               "user_id": 2,
+               "tasker_id": 1,
+               "createdAt": "2023-06-21 20:39:36",
+               "updatedAt": "2023-06-21 20:39:36"
+            },
+               //... more reviews
+            ],
+            "taskerTaskTypes": [
+            {
+               "id": 1,
+               "hourlyRate": 25,
+               "tasker_id": 1,
+               "taskType_id": 1,
+               "createdAt": "2023-06-21 20:39:36",
+               "updatedAt": "2023-06-21 20:39:36",
+               "taskType": {
+                  "id": 1,
+                  "type": "Plumbing",
+                  "createdAt": "2023-06-21 20:39:36",
+                  "updatedAt": "2023-06-21 20:39:36"
+               }
+            },
+               //... more taskerTaskTypes
+            ]
+         },
+         //... more taskers
       ]
-    },
-     //... more taskers
-  ]
-}
+      }
+    
+        ```
+
     
 
 ## POST "/api/tasks" # create a new task. 
