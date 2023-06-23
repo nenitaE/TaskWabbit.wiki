@@ -47,7 +47,7 @@ Returns all the taskTypes.
          * Content*Type: application/json
      * * Body:
 ​
-     ```json
+        ```json
         {
           "Taskers": [
             {
@@ -110,7 +110,7 @@ Returns all the taskTypes.
             //... more taskers
           ]
           }    
-        ```
+          ```
 
     
 
