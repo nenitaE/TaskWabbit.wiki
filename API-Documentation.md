@@ -443,6 +443,61 @@ Require proper authorization: Profile must belong to the current user/tasker
   * Status Code: 200
   * Headers:
       * Content-Type: application/json
+      * Body:
+  ​
+          ```json
+          {
+            "TaskerTaskTypes": [
+                {
+                    "createdAt": "2023-06-26T18:00:34.700804",
+                    "email": "demo@aa.io",
+                    "firstName": "Demo",
+                    "id": 1,
+                    "isTasker": true,
+                    "lastName": "Lition",
+                    "location": "California",
+                    "phone": 1234567890,
+                    "reviews": [
+                        {
+                            "description": "Tasker was very 
+                            professional and worked fast.  
+                            Left a scuff mark on my wall.",
+                            "rating": 4.0,
+                            "tasker_id": 1,
+                            "user_id": 2
+                        },...
+                    ],
+                    "taskerTaskTypes": [
+                        {
+                            "createdAt": "2023-06-26T18:00:34.716441",
+                            "hourlyRate": 45,
+                            "taskType_id": 2,
+                            "tasker_id": 1,
+                            "updatedAt": "2023-06-26T18:00:34.716442"
+                        },...
+                    ],
+                    "tasks": [
+                        {
+                            "createdAt": "2023-06-26T18:00:34.706451",
+                            "description": "Stand in a looooong
+                             line to get me some icecream any flavor",
+                            "id": 1,
+                            "location": "California",
+                            "taskTypeId": 4,
+                            "task_date": "2023-06-21",
+                            "tasker_id": 2,
+                            "title": "Get icecream from popular 
+                            icecream place",
+                            "totalPrice": 130.65,
+                            "updatedAt": "2023-06-26T18:00:34.706454",
+                            "user_id": 1
+                        },...
+                    ],
+                    "updatedAt": "2023-06-26T18:00:34.700809",
+                    "username": "demo"
+                }
+            ]
+          ```
 
 ## Add a new TaskType (Nenita)
 Tasker can select and add a new tasktype they would like to perform.  (This will create a new row in the TaskerTaskTypes table.)
@@ -454,6 +509,41 @@ Require Auth: true
   * URL: /api/taskerTaskTypes
   * Headers:
       * Content-Type: application/json
+    * Body:
+        ```json
+        {
+            "hourlyRate": 50,
+            "tasker_id": 1,
+            "taskType_id": 1
+        }
+        ```
+  * Successful Response
+     * Status Code: 200
+     * Headers:
+         * Content*Type: application/json
+     * * Body:
+        ```json
+        {
+            "createdAt": "2023-06-26T23:58:09.401365",
+            "hourlyRate": 50,
+            "taskType_id": 1,
+            "tasker_id": 1,
+            "updatedAt": "2023-06-26T23:58:09.401382"
+        }
+        ```
+  * Error Response: Body validation error
+     * Status Code: 400
+     * Headers:
+          * Content-Type: application/json
+          * Body:
+              ```json
+              {
+                "message": "Tasker is already assigned 
+                 this tasktype",
+                "statusCode": 400
+              }    
+            ```
+​
 
 ## Edit a TaskType (Scot)
 Returns a list of tasktypes the current logged in tasker is willing to perform and allows the current tasker to update their hourlyrate for any of the listed taskstypes (updates hourlyrate in TaskerTaskTypes table).
