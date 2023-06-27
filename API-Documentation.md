@@ -1,39 +1,208 @@
-# Task Types (Scot)
-​
-### Get all TaskTypes
-​
-Returns all the taskTypes.
-​
+# TASKWABBIT
+
+## USER AUTHENTICATION/AUTHORIZATION
+
+### All endpoints that require authentication
+
+All endpoints that require a current user to be logged in.
+
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required",
+      "statusCode": 401
+    }
+    ```
+
+### All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
+
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden",
+      "statusCode": 403
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
 * Require Authentication: false
 * Request
-    * Method: GET
-    * URL: /api/taskTypes
-    * Body: none
-​
+  * Method: POST
+  * URL: /api/login
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
 * Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: application/json
-    * Body:
-​
-        ```json
-        {
-            "TaskTypes":[
-                {
-                    "id": 1,
-                    "type": "General Mounting",
-                    "createdAt": "",
-                    "updatedAt": "",
-                }
-            ]
-        }
-        ```
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
+    ```json
+    {
+    "email": "john.smith@gmail.com",
+    "id": 1,
+    "username": "john"
+    }
+    ```
 
+* Error Response: Invalid credentials
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-# Task Details (Julie)
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "credential": "Email or username is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/users
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Smith",
+      "location": "California",
+      "isTasker": True,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "location": "California",
+      "isTasker": True,
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "token": ""
+    }
+    ```
+
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+* Error response: User already exists with the specified username
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "username": "User with that username already exists"
+      }
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "username": "Username is required",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required",
+        "location": "Location is required"
+      }
+    }
+    ```
+
+# Task Details 
+
 ## Get all Tasker Details
- * Returns all users/taskers (boolean is true)           //Discuss with team if we want to remove time! 
+ * Returns all users/taskers (boolean is true)          
 
  * Require Authentication: false
 
@@ -114,14 +283,13 @@ Returns all the taskTypes.
 
     
 
-## POST "/api/tasks" # create a new task. 
-
- Create and returns a new task
+## Create a New Task 
+ * Creates and returns a new task
 
  * Require Authentication: true
 
  * Request
-     * Method: GET
+     * Method: POST
      * URL: /api/tasks
      * Body: 
           ```json
@@ -131,7 +299,7 @@ Returns all the taskTypes.
                 "description": "Description of the new task", 
                 "totalPrice": 123, 
                 "location": "San Francisco", 
-                "task_date": "2023*06*21 20:39:36", 
+                "task_date": "2023-06-21 20:39:36", 
                 "user_id": 1,
                 "tasker_id": 2 
             }    
@@ -234,11 +402,7 @@ Tip: JOIN Tasks, TaskType, Users
         }    
         ```
 
-### POSSIBLE ROUTE THAT WE MAY/MAYNOT NEED
- GET "/api/tasks/:taskId":
-
-
-## PUT "/api/tasks/:taskId":
+## Edit A Task
  Tip: Query only Task Table
  Update and return an existing task
 
@@ -318,8 +482,7 @@ Bonus Taking into ACCOUNT TIME!
 
 
 
-## DELETE "/api/tasks/:taskId" # delete a specific task
- DELETE TASK
+## Delete A Task
  Deletes a specific task.
 
  Require Authentication: true
@@ -341,8 +504,40 @@ Bonus Taking into ACCOUNT TIME!
         }
         ```
 
+# Task Types 
 
-# Reviews (Imran)
+## Get all TaskTypes
+​
+Returns all the taskTypes.
+​
+* Require Authentication: false
+* Request
+    * Method: GET
+    * URL: /api/taskTypes
+    * Body: none
+​
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+​
+        ```json
+        {
+            "TaskTypes":[
+                {
+                    "id": 1,
+                    "type": "General Mounting",
+                    "createdAt": "",
+                    "updatedAt": "",
+                }
+            ]
+        }
+        ```
+
+
+# Reviews 
+
 ## Get All Reviews of the Current User
 Get all Reviews written by the current user.
 
@@ -360,7 +555,7 @@ Require Auth: true
 Headers:
   Content-Type: application/json
 
-## Get all Reviews by a Tasker's id (Imran)
+## Get all Reviews by a Tasker's id 
 Returns all the reviews that belong to a tasker specified by id.
 
 Require Authentication: false
@@ -395,7 +590,7 @@ Require Authentication: true
     }
     ```
 
-## Edit a Review (Imran)
+## Edit a Review
 Update and return an existing review.
 
 Require Authentication: true
@@ -408,7 +603,7 @@ Require proper authorization: Review must belong to the current user
   * Headers:
       * Content-Type: application/json
 
-## Delete a Review (Imran)
+## Delete a Review 
 Delete an existing review.
 
 Require Authentication: true
@@ -425,10 +620,10 @@ Require proper authorization: Review must belong to the current user
   * Headers:
       * Content-Type: application/json
 
-# Tasker profile (Nenita & Scot)
+# Tasker profile
 A logged in tasker can manage their tasktypes in their tasker profile
 
-## Get all tasktypes for the current tasker (Nenita)
+## Get all tasktypes for the current tasker
 
 Require Auth: true
 
@@ -497,9 +692,10 @@ Require proper authorization: Profile must belong to the current user/tasker
                     "username": "demo"
                 }
             ]
+          }
           ```
 
-## Add a new TaskType (Nenita)
+## Add a new TaskType 
 Tasker can select and add a new tasktype they would like to perform.  (This will create a new row in the TaskerTaskTypes table.)
 
 Require Auth: true
@@ -545,7 +741,7 @@ Require Auth: true
             ```
 ​
 
-## Edit a TaskType (Scot)
+## Edit a TaskType 
 Returns a list of tasktypes the current logged in tasker is willing to perform and allows the current tasker to update their hourlyrate for any of the listed taskstypes (updates hourlyrate in TaskerTaskTypes table).
 
 Require Authentication: true
@@ -556,7 +752,7 @@ Require Authentication: true
   * Headers:
       * Content-Type: application/json
 
-## Delete a TaskType (Scot)
+## Delete a TaskType
 Delete a tasktype that the tasker is no longer willing to perform (deletes the tasktypeId from the TaskerTaskTypes table and should also remove the associated hourlyrate from the TaskerTaskTypes table).
 
 Require Authentication: true

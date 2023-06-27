@@ -5,8 +5,8 @@
 ### Sign Up as a User
 
 * As an unregistered and unauthorized user, I want to be able to sign up for the website via a sign-up form.
-    * when i'm on the signup page I should be able to
-        1. add my firstname, lastname, email address, phone number and area zip code on a clearly laid out form
+    * when I'm on the signup page I should be able to
+        1. add my firstname, lastname, email address, phone number and location on a clearly laid out form
         2. create a password
         3. select to become a tasker
             * a new form should be provided to me to become a tasker
