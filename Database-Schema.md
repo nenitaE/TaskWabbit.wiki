@@ -1,2 +1,2 @@
 
-![taskWabbit (2)](https://github.com/nenitaE/TaskWabbit/assets/71307394/e842a7c4-b4a4-4a2e-829a-b47d8ab2c58b)
+![Schema_taskWabbit](https://github.com/nenitaE/TaskWabbit/assets/71307394/ec7874a4-96db-49ef-a794-1cb76827c8e3)
